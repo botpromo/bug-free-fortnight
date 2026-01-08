@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAISA WIN</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:#fff;
+}
+header{
+    background:#020617;
+    padding:15px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+.wallet{
+    margin:15px;
+    padding:15px;
+    background:#020617;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.wallet button{
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:14px;
+    color:#fff;
+}
+.deposit{background:#22c55e;}
+.withdraw{background:#ef4444;}
+
+.game{
+    margin:15px;
+    background:#020617;
+    border-radius:12px;
+    padding:15px;
+}
+.timer{
+    text-align:center;
+    font-size:18px;
+    margin-bottom:10px;
+}
+.colors button{
+    width:30%;
+    padding:12px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    color:#fff;
+}
+.green{background:#22c55e;}
+.red{background:#ef4444;}
+.violet{background:#a855f7;}
+
+.numbers{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+    margin-top:10px;
+}
+.numbers div{
+    background:#1e293b;
+    padding:15px;
+    text-align:center;
+    border-radius:50%;
+    font-size:18px;
+}
+
+.bigsmall{
+    display:flex;
+    margin-top:15px;
+}
+.bigsmall button{
+    width:50%;
+    padding:12px;
+    border:none;
+    font-size:16px;
+    color:#fff;
+}
+.big{background:#f59e0b;}
+.small{background:#60a5fa;}
+
+.history{
+    margin:15px;
+    background:#020617;
+    border-radius:10px;
+    padding:10px;
+}
+.history h3{
+    margin:0 0 10px 0;
+}
+.history div{
+    padding:6px;
+    border-bottom:1px solid #1e293b;
+    font-size:14px;
+}
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+.popup-box{
+    background:#fb7185;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    width:80%;
+}
+.popup-box h2{margin:0;}
+</style>
+</head>
+
+<body>
+
+<header>PAISA WIN</header>
+
+<div class="wallet">
+    <div>₹ <span id="balance">0.00</span></div>
+    <div>
+        <button class="withdraw">Withdraw</button>
+        <button class="deposit">Deposit</button>
+    </div>
+</div>
+
+<div class="game">
+    <div class="timer">WinGo 1 Min <br> Time Left: <span id="time">60</span>s</div>
+
+    <div class="colors">
+        <button class="green">Green</button>
+        <button class="violet">Violet</button>
+        <button class="red">Red</button>
+    </div>
+
+    <div class="numbers">
+        <div>0</div><div>1</div><div>2</div><div>3</div><div>4</div>
+        <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div>
+    </div>
+
+    <div class="bigsmall">
+        <button class="big">Big</button>
+        <button class="small">Small</button>
+    </div>
+</div>
+
+<div class="history">
+    <h3>Game History</h3>
+    <div id="history"></div>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>Congratulations 🎉</h2>
+        <p id="resultText"></p>
+    </div>
+</div>
+
+<script>
+let time = 60;
+setInterval(()=>{
+    time--;
+    if(time<=0){
+        time=60;
+        generateResult();
+    }
+    document.getElementById("time").innerText=time;
+},1000);
+
+function generateResult(){
+    let num = Math.floor(Math.random()*10);
+    let color = num==0 || num==5 ? "Violet" : num%2==0 ? "Red" : "Green";
+    let bigsmall = num>=5 ? "Big" : "Small";
+
+    let h = document.getElementById("history");
+    let div = document.createElement("div");
+    div.innerHTML = `Number: ${num} | ${color} | ${bigsmall}`;
+    h.prepend(div);
+
+    document.getElementById("resultText").innerText =
+        `Result: ${num} (${color}, ${bigsmall})`;
+
+    let pop = document.getElementById("popup");
+    pop.style.display="flex";
+    setTimeout(()=>pop.style.display="none",3000);
+}
+</script>
+
+</body>
+</html>
